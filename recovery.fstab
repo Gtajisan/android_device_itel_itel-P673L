@@ -1,13 +1,18 @@
-/system                   erofs     system                               flags=display=system;logical;slotselect
+# Dynamic partitions (super)
 /system                   ext4      system                               flags=display=system;logical;slotselect
-/system_ext               erofs     system_ext                           flags=display=system_ext;logical;slotselect
-/system_ext               ext4      system_ext                           flags=display=system_ext;logical;slotselect
-/vendor                   erofs     vendor                               flags=display=vendor;logical;slotselect
+/system                   erofs     system                               flags=display=system;logical;slotselect
 /vendor                   ext4      vendor                               flags=display=vendor;logical;slotselect
-/product                  erofs     product                              flags=display=product;logical;slotselect
+/vendor                   erofs     vendor                               flags=display=vendor;logical;slotselect
 /product                  ext4      product                              flags=display=product;logical;slotselect
+/product                  erofs     product                              flags=display=product;logical;slotselect
+/system_ext               ext4      system_ext                           flags=display=system_ext;logical;slotselect
+/system_ext               erofs     system_ext                           flags=display=system_ext;logical;slotselect
+
+# Metadata + userdata (FBE)
 /metadata                 ext4      /dev/block/by-name/md_udc            flags=display=metadata;backup=1
-/data                     f2fs      /dev/block/by-name/userdata          flags=display=data;fileencryption=ice;wrappedkey;quota
+/data                     f2fs      /dev/block/by-name/userdata          flags=display=data;latemount;fileencryption=ice;wrappedkey;metadata_encryption;quota;formattable
+
+# Vendor/device specific partitions
 /tranfs                   ext4      /dev/block/by-name/tranfs            flags=display=tranfs
 /mnt/vendor/protect_f     ext4      /dev/block/by-name/protect1          flags=display=protect_f
 /mnt/vendor/protect_s     ext4      /dev/block/by-name/protect2          flags=display=protect_s
@@ -15,19 +20,24 @@
 /mnt/vendor/nvcfg         ext4      /dev/block/by-name/nvcfg             flags=display=nvcfg
 /mnt/vendor/persist       ext4      /dev/block/by-name/persist           flags=display=persist
 
+# External storage
 auto                      auto      /devices/platform/11240000.mmc*      flags=display=sdcard
 auto                      vfat      /devices/platform/mt_usb*            flags=display=usb-otg
 
+# Raw partitions
 /persistent               emmc      /dev/block/by-name/frp               flags=display=persistent
 /nvram                    emmc      /dev/block/by-name/nvram             flags=display=nvram
 /proinfo                  emmc      /dev/block/by-name/proinfo           flags=display=proinfo
 /misc                     emmc      /dev/block/by-name/para              flags=display=misc
 /boot                     emmc      /dev/block/by-name/boot              flags=display=boot;slotselect
+/vendor_boot              emmc      /dev/block/by-name/vendor_boot       flags=display=vendor_boot;slotselect
+/super                    emmc      /dev/block/by-name/super             flags=display=super
 /dtbo                     emmc      /dev/block/by-name/dtbo              flags=display=dtbo;slotselect
 /vbmeta                   emmc      /dev/block/by-name/vbmeta            flags=display=vbmeta
 /vbmeta_vendor            emmc      /dev/block/by-name/vbmeta_vendor     flags=display=vbmeta_vendor;slotselect
 /vbmeta_system            emmc      /dev/block/by-name/vbmeta_system     flags=display=vbmeta_system;slotselect
 
+# OEM dynamic logical partitions
 /tr_product               ext4      tr_product                           flags=display=tr_product;logical;slotselect
 /tr_product               erofs     tr_product                           flags=display=tr_product;logical;slotselect
 /tr_mi                    ext4      tr_mi                                flags=display=tr_mi;logical;slotselect

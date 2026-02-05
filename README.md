@@ -14,7 +14,7 @@ This repository contains a cleaned-up TWRP 12.1 device tree for the Itel P673L f
 ## Correct file layout (reference)
 
 ```text
-device/itel/itel-P673L/
+device/itel/p673l/
 ├── Android.mk
 ├── AndroidProducts.mk
 ├── BoardConfig.mk
@@ -39,16 +39,19 @@ source build/envsetup.sh
 lunch twrp_p673l-eng
 
 # Build recovery image (recovery-as-boot device)
-mka bootimage
+mka vendorbootimage
 
 # Alternate target used by some trees/manifests
 mka recoveryimage
+
+# Optional legacy target in some trees
+mka bootimage
 ```
 
 Output is typically under:
 
 ```text
-out/target/product/p673l/boot.img
+out/target/product/p673l/vendor_boot.img
 ```
 
 ## Bring-up checklist (why this matters)
