@@ -6,9 +6,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/omni_itel-P673L.mk
+    $(LOCAL_DIR)/twrp_p673l.mk
 
 COMMON_LUNCH_CHOICES := \
-    omni_itel-P673L-user \
-    omni_itel-P673L-userdebug \
-    omni_itel-P673L-eng
+    twrp_p673l-user \
+    twrp_p673l-userdebug \
+    twrp_p673l-eng
