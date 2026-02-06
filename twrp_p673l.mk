@@ -13,12 +13,12 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, vendor/twrp/config/common.mk)
 
 # Inherit from this device tree.
-$(call inherit-product, device/itel/itel-P673L/device.mk)
+$(call inherit-product, device/itel/p673l/device.mk)
 
 PRODUCT_DEVICE := p673l
 PRODUCT_NAME := twrp_p673l
-PRODUCT_BRAND := Itel
-PRODUCT_MODEL := P673L
+PRODUCT_BRAND := itel
+PRODUCT_MODEL := itel P673L
 PRODUCT_MANUFACTURER := itel
 
 PRODUCT_GMS_CLIENTID_BASE := android-itel
