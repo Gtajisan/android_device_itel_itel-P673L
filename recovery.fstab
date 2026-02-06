@@ -10,7 +10,7 @@
 
 # Metadata + userdata (FBE)
 /metadata                 ext4      /dev/block/by-name/md_udc            flags=display=metadata;backup=1
-/data                     f2fs      /dev/block/by-name/userdata          flags=display=data;latemount;fileencryption=ice;wrappedkey;metadata_encryption;quota;formattable
+/data                     f2fs      /dev/block/by-name/userdata          flags=display=data;latemount;fileencryption=ice;keydirectory=/metadata/vold/metadata_encryption;wrappedkey;metadata_encryption;quota;formattable
 
 # Vendor/device specific partitions
 /tranfs                   ext4      /dev/block/by-name/tranfs            flags=display=tranfs
