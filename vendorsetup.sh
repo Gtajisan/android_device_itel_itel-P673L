@@ -5,6 +5,4 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-add_lunch_combo fox_p673l-user
-add_lunch_combo fox_p673l-userdebug
-add_lunch_combo fox_p673l-eng
+# Lunch combos are defined in AndroidProducts.mk via COMMON_LUNCH_CHOICES.
