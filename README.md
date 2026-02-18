@@ -1,6 +1,6 @@
-# TWRP device tree for Itel P673L (p673l)
+# OrangeFox/TWRP device tree for Itel P673L (p673l)
 
-This repository contains a cleaned-up TWRP 12.1 device tree for the Itel P673L family (codename `p673l`, board string `P673L-OP`, platform `mt6765`).
+This repository contains a cleaned-up OrangeFox-ready TWRP 12.1 device tree for the Itel P673L family (codename `p673l`, board string `P673L-OP`, platform `mt6765`).
 
 ## What was fixed
 
@@ -9,7 +9,7 @@ This repository contains a cleaned-up TWRP 12.1 device tree for the Itel P673L f
 - BoardConfig cleanup for dynamic partitions + recovery-as-boot + A/B.
 - Recovery ramdisk file installation (`recovery.fstab`, init rc files).
 - Fstab cleanup for metadata/data/dynamic logical partitions.
-- Added common TWRP 12.1 flags (`TW_INCLUDE_FASTBOOTD`, `TW_USE_DYNAMIC_PARTITIONS`, etc.).
+- Added common TWRP 12.1 flags (`TW_INCLUDE_FASTBOOTD`, `TW_USE_DYNAMIC_PARTITIONS`, etc.) and OrangeFox feature flags (`OF_*`, `FOX_*`).
 
 ## Correct file layout (reference)
 
@@ -31,12 +31,12 @@ device/itel/p673l/
     └── snapuserd.rc
 ```
 
-## Build steps (TWRP 12.1)
+## Build steps (OrangeFox / TWRP 12.1)
 
 ```bash
 # In your TWRP source root
 source build/envsetup.sh
-lunch twrp_p673l-eng
+lunch fox_p673l-eng
 
 # Build recovery image (recovery-as-boot device)
 mka vendorbootimage

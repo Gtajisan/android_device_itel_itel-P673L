@@ -9,6 +9,6 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/twrp_p673l.mk
 
 COMMON_LUNCH_CHOICES := \
-    twrp_p673l-user \
-    twrp_p673l-userdebug \
-    twrp_p673l-eng
+    fox_p673l-user \
+    fox_p673l-userdebug \
+    fox_p673l-eng

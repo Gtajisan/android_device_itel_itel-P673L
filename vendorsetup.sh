@@ -5,6 +5,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-add_lunch_combo twrp_p673l-user
-add_lunch_combo twrp_p673l-userdebug
-add_lunch_combo twrp_p673l-eng
+add_lunch_combo fox_p673l-user
+add_lunch_combo fox_p673l-userdebug
+add_lunch_combo fox_p673l-eng
