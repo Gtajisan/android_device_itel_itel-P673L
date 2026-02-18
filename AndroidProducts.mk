@@ -6,7 +6,7 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/twrp_p673l.mk
+    $(LOCAL_DIR)/fox_p673l.mk
 
 COMMON_LUNCH_CHOICES := \
     fox_p673l-user \
