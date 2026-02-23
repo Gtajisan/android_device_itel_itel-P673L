@@ -36,7 +36,7 @@ device/itel/p673l/
 ```bash
 # In your TWRP source root
 source build/envsetup.sh
-lunch fox_p673l-eng
+lunch fox_p673l-trunk_staging-eng
 
 # Build recovery image (recovery-as-boot device)
 mka vendorbootimage
