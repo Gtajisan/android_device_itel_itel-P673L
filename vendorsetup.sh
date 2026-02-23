@@ -5,6 +5,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Intentionally empty: modern Android build systems discover products from
+# AndroidProducts.mk (COMMON_LUNCH_CHOICES). Avoid deprecated add_lunch_combo.
 # Newer Android build systems consume COMMON_LUNCH_CHOICES from AndroidProducts.mk.
 # Keep add_lunch_combo only for older branches that do not support it yet.
 if [ -n "${ANDROID_BUILD_TOP}" ] && [ -f "${ANDROID_BUILD_TOP}/build/make/core/product.mk" ] \

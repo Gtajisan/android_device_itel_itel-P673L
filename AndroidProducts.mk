@@ -6,13 +6,20 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/fox_p673l.mk \
     $(LOCAL_DIR)/twrp_p673l.mk
 
 COMMON_LUNCH_CHOICES := \
-    fox_p673l-user \
-    fox_p673l-userdebug \
-    fox_p673l-eng \
     twrp_p673l-user \
     twrp_p673l-userdebug \
     twrp_p673l-eng
+
+# Expose OrangeFox variants only when OrangeFox common config exists in the manifest.
+ifneq ($(wildcard vendor/fox/config/common.mk),)
+PRODUCT_MAKEFILES += \
+    $(LOCAL_DIR)/fox_p673l.mk
+
+COMMON_LUNCH_CHOICES += \
+    fox_p673l-user \
+    fox_p673l-userdebug \
+    fox_p673l-eng
+endif
