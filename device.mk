@@ -20,12 +20,6 @@ PRODUCT_PACKAGES += \
     android.hardware.boot@1.0-service \
     bootctrl.mt6765
 
-PRODUCT_STATIC_BOOT_CONTROL_HAL := \
-    bootctrl.mt6765 \
-    libgptutils \
-    libcutils \
-    libz
-
 PRODUCT_PACKAGES += \
     cppreopts.sh \
     otapreopt_script \
