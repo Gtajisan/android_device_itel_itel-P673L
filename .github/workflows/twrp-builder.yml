@@ -73,7 +73,32 @@ jobs:
         run: |
           cd twrp
           source build/envsetup.sh
-          lunch twrp_${{ github.event.inputs.DEVICE }}-eng
+
+          PRODUCT="twrp_${{ github.event.inputs.DEVICE }}"
+          VARIANT="eng"
+          LUNCH_COMBO=""
+
+          for release in trunk_staging aosp_current ; do
+            combo="${PRODUCT}-${release}-${VARIANT}"
+            if lunch "${combo}"; then
+              LUNCH_COMBO="${combo}"
+              break
+            fi
+          done
+
+          if [ -z "${LUNCH_COMBO}" ]; then
+            combo="${PRODUCT}-${VARIANT}"
+            if lunch "${combo}"; then
+              LUNCH_COMBO="${combo}"
+            fi
+          fi
+
+          if [ -z "${LUNCH_COMBO}" ]; then
+            echo "::error::Unable to select a valid lunch combo for ${PRODUCT}."
+            exit 1
+          fi
+
+          echo "Using lunch combo: ${LUNCH_COMBO}"
           make clean
           make recoveryimage -j$(nproc)
 

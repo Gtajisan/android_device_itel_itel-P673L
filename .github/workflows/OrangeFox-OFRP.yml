@@ -108,8 +108,35 @@ jobs:
         sed -i 's/return sandboxConfig\.working/return false/g' build/soong/ui/build/sandbox_linux.go
         source build/envsetup.sh
         export ALLOW_MISSING_DEPENDENCIES=true
+
+        PRODUCT="twrp_${{ inputs.DEVICE_NAME }}"
+        VARIANT="eng"
+        LUNCH_COMBO=""
+
         set -e
-        lunch twrp_${{ inputs.DEVICE_NAME }}-eng && make clean && mka adbd ${{ inputs.BUILD_TARGET }}image
+        for release in trunk_staging aosp_current ; do
+          combo="${PRODUCT}-${release}-${VARIANT}"
+          if lunch "${combo}"; then
+            LUNCH_COMBO="${combo}"
+            break
+          fi
+        done
+
+        if [ -z "${LUNCH_COMBO}" ]; then
+          combo="${PRODUCT}-${VARIANT}"
+          if lunch "${combo}"; then
+            LUNCH_COMBO="${combo}"
+          fi
+        fi
+
+        if [ -z "${LUNCH_COMBO}" ]; then
+          echo "::error::Unable to select a valid lunch combo for ${PRODUCT}."
+          exit 1
+        fi
+
+        echo "Using lunch combo: ${LUNCH_COMBO}"
+        make clean
+        mka adbd ${{ inputs.BUILD_TARGET }}image
         popd
 
     - name: Set Build Date # Build date in UTC
